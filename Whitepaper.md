@@ -91,8 +91,8 @@ In order to trick this system, an attacker will need to be selected six times in
 
 | Attacker Controlled Masternodes / Total Masternodes	| Required Picked Times In A Row	| Probability of success (n/t)r	| HATCH Required |
 | -------- | -------- | -------- |
-1/2300	6	6.75e-21	1,000HATCH
-10/2300	6	6.75e-15	10,000HATCH
+| 1/2300 | 	6 | 	6.75e-21 | 	1,000HATCH |
+| 10/2300 |	6 |	6.75e-15 |	10,000HATCH |
 100/2300	6	6.75e-09	100,000HATCH
 500/2300	6	0.01055%	500,000HATCH
 1000/2300	6	0.6755%	1,000,000HATCH
