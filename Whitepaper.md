@@ -43,14 +43,14 @@ A special deterministic algorithm is used to create a pseudo-random ordering of 
 
 Pseudocode, for selecting a masternode:
 
-For(mastenode in masternodes){
+`For(mastenode in masternodes){
     current_score = masternode.CalculateScore();
 
     if(current_score > best_score){
          best_score = current_score;
          winning_node = masternode;
     }
-}
+}`
 
 `CMasterNode::CalculateScore(){`
    `pow_hash = GetProofOfWorkHash(nBlockHeight); // get the hash of this block`
