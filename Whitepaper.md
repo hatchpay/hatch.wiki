@@ -208,19 +208,21 @@ Table 2. How many users could possibly be involved in N mixing sessions.
 
 As transactions are merged, masternodes can possibly “snoop” on users funds as they pass through. This is not considered a serious limitation due to the requirement for masternode’s to hold 1,000HATCH and the fact that users utilize random masternodes that they select to host their joins. The probability of following a transaction throughout a chaining event can be calculated as follows:
 
-Attacker Controlled Masternodes / Total Masternodes	Depth Of The Chain	Probability of success (n/t)r	HATCH Required
-10/1010	2	9.80e-05	10,000HATCH
-10/1010	4	9.60e-09	10,000HATCH
-10/1010	8	9.51e-11	10,000HATCH
-100/1100	2	8.26e-03	100,000HATCH
-100/1100	4	6.83e-05	100,000HATCH
-100/1100	8	4.66e-09	100,000HATCH
-1000/2000	2	25%	1,000,000HATCH
-1000/2000	4	6.25%	1,000,000HATCH
-1000/2000	8	0.39%	1,000,000HATCH
-2000/3000	2	44.4%	2,000,000HATCH
-2000/3000	4	19.75%	2,000,000HATCH
-2000/3000	8	3.90%	2,000,000HATCH
+| Attacker Controlled Masternodes / Total Masternodes | 	Depth Of The Chain | 	Probability of success (n/t)r | 	HATCH Required |
+| ------- | ---- | -------- | ---------- |
+| 10/1010 | 	2 | 	9.80e-05 | 	10,000HATCH |
+| 10/1010 | 	4 | 	9.60e-09 | 	10,000HATCH |
+| 10/1010 | 	8 | 	9.51e-11 | 	10,000HATCH |
+| 100/1100 | 	2 | 	8.26e-03 | 	100,000HATCH |
+| 100/1100 | 	4 | 	6.83e-05 | 	100,000HATCH | 
+| 100/1100 | 	8 | 	4.66e-09 | 	100,000HATCH |
+| 1000/2000 | 	2 | 	25% | 	1,000,000HATCH |
+| 1000/2000 | 	4 | 	6.25% | 	1,000,000HATCH |
+| 1000/2000 | 	8 | 	0.39% | 	1,000,000HATCH |
+| 2000/3000 |	2 |	44.4% | 	2,000,000HATCH |
+| 2000/3000 | 	4 | 	19.75% | 	2,000,000HATCH |
+| 2000/3000 | 	8 | 	3.90% | 	2,000,000HATCH | 
+
 Table 3. The probability of follow a PrivateSend transaction on the network given the attacker controls N Nodes.
 
 Where:
