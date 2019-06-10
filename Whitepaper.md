@@ -52,12 +52,12 @@ For(mastenode in masternodes){
     }
 }
 
-`CMasterNode::CalculateScore(){
-   pow_hash = GetProofOfWorkHash(nBlockHeight); // get the hash of this block
-   pow_hash_hash = Hash(pow_hash); //hash the POW hash to increase the entropy
-   difference = abs(pow_hash_hash - masternode_vin);
-   return difference;
-}`
+`CMasterNode::CalculateScore(){`
+   `pow_hash = GetProofOfWorkHash(nBlockHeight); // get the hash of this block`
+   `pow_hash_hash = Hash(pow_hash); //hash the POW hash to increase the entropy`
+   `difference = abs(pow_hash_hash - masternode_vin);`
+   `return difference;`
+`}`
 
 The example code can be extended further to provide rankings of masternodes also, a “second”, “third”, “fourth” masternode in the list to be selected.
 
