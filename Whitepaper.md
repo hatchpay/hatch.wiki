@@ -96,6 +96,7 @@ In order to trick this system, an attacker will need to be selected six times in
 | 100/2300 | 	6 | 	6.75e-09 | 	100,000HATCH |
 | 500/2300 | 	6 | 	0.01055% | 	500,000HATCH | 
 | 1000/2300 | 	6 | 	0.6755% | 	1,000,000HATCH | 
+
 Table 1. The probability of tricking the system representing one individual masternode as failing proof-of-service
 
 Where:
