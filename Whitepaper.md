@@ -89,7 +89,8 @@ All work done to check the network to prove that nodes are active is done by the
 
 In order to trick this system, an attacker will need to be selected six times in a row. Otherwise, violations will be cancelled out by the system as other nodes are selected by the quorum system.
 
-Attacker Controlled Masternodes / Total Masternodes	Required Picked Times In A Row	Probability of success (n/t)r	HATCH Required
+| Attacker Controlled Masternodes / Total Masternodes	| Required Picked Times In A Row	| Probability of success (n/t)r	| HATCH Required |
+|--------|--------|--------|
 1/2300	6	6.75e-21	1,000HATCH
 10/2300	6	6.75e-15	10,000HATCH
 100/2300	6	6.75e-09	100,000HATCH
