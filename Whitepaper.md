@@ -14,6 +14,8 @@ Full nodes are servers running on a P2P network that allow peers to use them to 
 
 ![Figure 1: Bitcoin Full nodes in the spring of 2014](https://github.com/dashpay/dash/wiki/images/img00.png)
 
+_Figure 1: Bitcoin Full nodes in the spring of 2014_
+
 These nodes are very important to the health of the network. They provide clients with the ability to synchronize and facilitate quick propagation of messages throughout the network. We propose adding a secondary network, known as the Hatch masternode network. These nodes will have high availability and provide a required level of service to the network in order to take part in the Masternode Reward Program.
 
 2.1 Masternode Reward Program - Cost and Payments
@@ -136,6 +138,8 @@ To improve the fungibility and keep the integrity of the public blockchain, we p
 3.1 Tracing CoinJoin By Amounts
 A common strategy in existing Bitcoin implementations of CoinJoin is simply merging transactions together. This exposes the users to various methods of following the the users coins through these joined transaction. Figure 2: An example CoinJoin transaction with 2 users [11][12]
 
+![Figure 2: An example CoinJoin transaction with 2 users [11][12]](https://github.com/dashpay/dash/wiki/images/img04.png)
+
 Figure 2: An example CoinJoin transaction with 2 users [11][12]
 
 In this transaction, 0.05BTC was sent through the mixer. To identify the source of the money, one simply has to add up the values on the right until they match one of the values on the left.
@@ -149,9 +153,15 @@ This gets exponentially more difficult as more users are added to the mixer. How
 3.2 Through Linking and Forward Linking
 In other proposed implementations of CoinJoin, it is possible that a user anonymizes money then eventually sends change from that transaction to an exchange or other entity that knows the users identity. This breaks the anonymity and allows the entity to walk backwards through that users transactions. We call this type of attack “Forward Linking”:
 
+![Figure 3: Forward Change Linking](https://github.com/dashpay/dash/wiki/images/img05.png)
+
+Figure 3: Forward Change Linking
+
 In this example, Alice anonymizes 1.2 BTC, which goes to two outputs, 1 BTC and 0.2 BTC. She then spends 0.7 BTC from the 1 BTC output, receiving change of 0.3 BTC. That 0.3 BTC then goes to an identifiable source, confirming Alice also spent the 0.7 BTC in the prior transaction.
 
 To identify the sender of the anonymous transaction, start at the “exchange” transaction and go backwards in the blockchain till you get to the “Alice sends 0.7 BTC anonymously”. As the exchange, you know it was your user who just recently bought something anonymously, thus breaking the anonymity completely. We call this type of attack “Through Change Linking”.
+
+![Figure 4: Through Change Linking](https://github.com/dashpay/dash/wiki/images/img06.png)
 
 In the second example, Alice buys 1.2 BTC from coinbase, then anonymizes this amount into a 1 BTC output. She then spends the 1 BTC, receives change in the amount of 0.3 BTC and then combines that with her 0.2 BTC earlier change.
 
