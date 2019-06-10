@@ -159,8 +159,8 @@ In this transaction, 0.05BTC was sent through the mixer. To identify the source 
 
 Breaking apart the transaction:
 
-0.05 + 0.0499 + 0.0001(fee) = 0.10BTC.
-0.0499 + 0.05940182 + 0.0001(fee) = 0.10940182BTC.
+* 0.05 + 0.0499 + 0.0001(fee) = 0.10BTC.
+* 0.0499 + 0.05940182 + 0.0001(fee) = 0.10940182BTC.
 This gets exponentially more difficult as more users are added to the mixer. However, these sessions can be retroactively de-anonymized at any point in the future.
 
 **3.2 Through Linking and Forward Linking**
