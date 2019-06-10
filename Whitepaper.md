@@ -12,6 +12,8 @@ Hatch is the first cryptocurrency based on the work of Satoshi Nakamoto with bui
 2 Masternode Network
 Full nodes are servers running on a P2P network that allow peers to use them to receive updates about the events on the network. These nodes utilize significant amounts of traffic and other resources that incur a substantial cost. As a result, a steady decrease in the amount of these nodes has been observed for some time on the Bitcoin network [7] and as a result, block propagation times have been upwards of 40 seconds [14]. Many solutions have been proposed such as a new reward scheme by Microsoft Research [4] and the Bitnodes incentive program [6].
 
+![Figure 1: Bitcoin Full nodes in the spring of 2014](https://github.com/dashpay/dash/wiki/images/img00.png)
+
 These nodes are very important to the health of the network. They provide clients with the ability to synchronize and facilitate quick propagation of messages throughout the network. We propose adding a secondary network, known as the Hatch masternode network. These nodes will have high availability and provide a required level of service to the network in order to take part in the Masternode Reward Program.
 
 2.1 Masternode Reward Program - Cost and Payments
