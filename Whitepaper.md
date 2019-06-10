@@ -20,7 +20,7 @@ _Figure 1: Bitcoin Full nodes in the spring of 2014_
 
 These nodes are very important to the health of the network. They provide clients with the ability to synchronize and facilitate quick propagation of messages throughout the network. We propose adding a secondary network, known as the Hatch masternode network. These nodes will have high availability and provide a required level of service to the network in order to take part in the Masternode Reward Program.
 
-2.1 Masternode Reward Program - Cost and Payments
+**2.1 Masternode Reward Program - Cost and Payments**
 Much of the reason for the decrease of full nodes on the Bitcoin network is the lack of incentive to run one. Over time, the cost of running a full node increases as the network gets used more, creating more bandwidth and costing the operator more money. As the cost rises, operators consolidate their services to be cheaper to run, or run a light client which does not help the network at all.
 
 Masternodes are full nodes, just like in the Bitcoin network, except they must provide a level of service to the network and have a bond of collateral to participate. The collateral is never forfeit and is safe while the masternode is operating. This permits masternode operators to provide a service to the network, earn payment for their services and reduce the volatility of the currency.
@@ -40,7 +40,7 @@ a is the average masternode payment (45% of the average block reward)
 
 The cost associated with running a masternode creates a hard and soft limit of active nodes on the network. Currently with 8.2 million HATCH in circulation, only 8,200 nodes could possibly be running on the network. The soft limit is imposed by the price it costs to acquire a node and the limited liquidity on exchanges due to usage of Hatch as a currency and not merely an investment.
 
-2.2 Deterministic Ordering
+**2.2 Deterministic Ordering**
 A special deterministic algorithm is used to create a pseudo-random ordering of the masternodes. By using the hash from the proof-of-work for each block, security of this functionality will be provided by the mining network.
 
 Pseudocode, for selecting a masternode:
@@ -63,7 +63,7 @@ Pseudocode, for selecting a masternode:
 
 The example code can be extended further to provide rankings of masternodes also, a “second”, “third”, “fourth” masternode in the list to be selected.
 
-2.3 Trustless Quorums
+**2.3 Trustless Quorums**
 Currently the Hatch network has ~4,800 active masternodes [8]. By requiring 1,000HATCH collateral to become an active masternode, we create a system in which no one can control the entire network of masternodes. For example, if someone wanted to control 50% of the masternode network, they would have to buy 4,800,000 HATCH from the open market. This would raise the price substantially and it would become impossible to acquire the needed HATCH.
 
 With the addition of the masternode network and the collateral requirements, we can use this secondary network to do highly sensitive tasks in a trustless way, where no single entity can control the outcome. By selecting N pseudo random masternodes from the total pool to perform the same task, these nodes can act as an oracle, without having the whole network do the task.
@@ -72,7 +72,7 @@ As an example, implementation of a trustless quorum (see InstantSend [9]), which
 
 Another example use for trustless quorums can include utilizing the masternode network as a decentralized oracle for financial markets, making secure decentralized contracts a possibility. As an example contract, if Apple Stock (AAPL) is over $300 on Dec 31, 2018 pay public key A, otherwise pay public key B.
 
-2.4 Roles and Proof-Of-Service
+**2.4 Roles and Proof-Of-Service**
 Masternodes can provide any number of extra services to the network. As a proof-of-concept, our first implementation included PrivateSend and InstantSend. By utilizing what we call proof-of-service, we can require that these nodes are online, responding and even at the correct block height.
 
 Bad actors could also run masternodes, but not provide any of the quality service that is required of the rest of the network. To reduce the possibility of people using the system to their advantage nodes must ping the rest of the network to ensure they remain active. This work is done by the masternode network by selecting 2 quorums per block. Quorum A checks the service of Quorum B each block. Quorum A are the closest nodes to the current block hash, while Quorum B are the furthest nodes from said hash.
@@ -100,7 +100,7 @@ r is the depth of the chain
 
 The selection of masternodes is pseudo random based on the Quorum system
 
-2.5 Masternode Protocol
+**2.5 Masternode Protocol**
 The masternodes are propagated around the network using a series of protocol extensions including a masternode announce message and masternode ping message. These two messages are all that is needed to make a node active on the network, beyond these there are other messages for executing a proof-of-service request, PrivateSend and InstantSend.
 
 Masternodes are originally formed by sending 1,000 HATCH to a specific address in a wallet that will “activate” the node making it capable of being propagated across the network. A secondary private key is created that is used for signing all further messages. The latter key allows the wallet to be completely locked when running in a standalone mode.
@@ -117,17 +117,17 @@ Message: (1K HATCH Input, Signature (using secondary key), Signature Time, Stop)
 
 After a time-to-live has expired the network will remove an inactive node from the network, causing the node to not be used by clients or paid. Nodes can also ping the network constantly, but if they do not have their ports open, they will eventually be flagged as inactive and not be paid.
 
-2.6 Propagation of the Masternode List
+**2.6 Propagation of the Masternode List**
 New clients entering the Hatch network must be made aware of the currently active masternodes on the network to be able to utilize their services. As soon as they join the mesh network, a command is sent to their peers asking for the known list of masternodes. A cache object is used for clients to record masternodes and their current status, so when clients restart they will simply load this file rather than asking for the full list of masternodes.
 
-2.7 Payments via Mining and Enforcement
+**2.7 Payments via Mining and Enforcement**
 To ensure that each masternode is paid its fair share of the block reward, the network must enforce that blocks pay the correct masternode. If a miner is non-compliant their blocks must be rejected by the network, otherwise cheating will be incentivized.
 
 We propose a strategy where masternodes form quorums, select a winning masternode and broadcast their message. After N messages have been broadcast to select the same target payee, a consensus will be formed and that block in question will be required to pay that masternode.
 
 When mining on the network, pool software (websites that merge the efforts of individual miners) use the RPC API interface to get information about how to make a block. To pay the masternodes, this interface must be extended by adding a secondary payee to GetBlockTemplate. Pools then propagate their successfully mined blocks, with a split payment between themselves and a masternode.
 
-3 PrivateSend
+### 3 PrivateSend
 We believe it is important to have a standard trustless implementation for improving the privacy of its users in the reference client that provides a high degree of privacy. Other clients such as Electrum, Android and iOS will also have the same anonymity layer implemented directly and utilize the protocol extensions. This allows users a common experience anonymizing funds using a well understood system.
 
 PrivateSend is an improved and extended version of the CoinJoin. In addition to the core concept of CoinJoin, we employ a series of improvements such as decentralization, strong anonymity by using a chaining approach, denominations and passive ahead-of-time mixing.
@@ -138,7 +138,7 @@ By having a decentralized mixing service within the currency we gain the ability
 
 To improve the fungibility and keep the integrity of the public blockchain, we propose using an ahead-of-time decentralized trustless mixing strategy. To be effective at keeping the currency fungible, this service is directly built into the currency, easy to use and safe for the average user.
 
-3.1 Tracing CoinJoin By Amounts
+**3.1 Tracing CoinJoin By Amounts**
 A common strategy in existing Bitcoin implementations of CoinJoin is simply merging transactions together. This exposes the users to various methods of following the the users coins through these joined transaction. Figure 2: An example CoinJoin transaction with 2 users [11][12]
 
 ![Figure 2: An example CoinJoin transaction with 2 users [11][12]](https://github.com/dashpay/dash/wiki/images/img04.png)
@@ -153,7 +153,7 @@ Breaking apart the transaction:
 0.0499 + 0.05940182 + 0.0001(fee) = 0.10940182BTC.
 This gets exponentially more difficult as more users are added to the mixer. However, these sessions can be retroactively de-anonymized at any point in the future.
 
-3.2 Through Linking and Forward Linking
+**3.2 Through Linking and Forward Linking**
 In other proposed implementations of CoinJoin, it is possible that a user anonymizes money then eventually sends change from that transaction to an exchange or other entity that knows the users identity. This breaks the anonymity and allows the entity to walk backwards through that users transactions. We call this type of attack “Forward Linking”:
 
 ![Figure 3: Forward Change Linking](https://github.com/dashpay/dash/wiki/images/img05.png)
@@ -170,14 +170,14 @@ In the second example, Alice buys 1.2 BTC from coinbase, then anonymizes this am
 
 By combining the change from the anonymous transaction (0.3 BTC) and the change she received from the CoinJoin transaction, you can link the entire history before and after, completely breaking the anonymity.
 
-3.3 Improved Privacy and Denial-of-Service (DOS) Resistance
+**3.3 Improved Privacy and Denial-of-Service (DOS) Resistance**
 PrivateSend uses the fact that a transaction can be formed by multiple parties and made out to multiple parties to merge funds together in a way where they cannot be uncoupled thereafter. Given that all PrivateSend transactions are setup for users to pay themselves, the system is highly secure against theft and users coins always remain safe. Currently, PrivateSend mixing requires at least three participants.
 
 To improve the privacy of the system as a whole we propose using common denominations of 0.1HATCH, 1HATCH, 10HATCH AND 100HATCH. In each mixing session, all users should submit the same denominations as inputs and outputs. In addition to denominations, fees should be removed from the transactions and charged in bulk in separate, sporadic unlinkable transactions.
 
 To address the possible DOS attacks, we propose all users submit a transaction as collateral to the pool when joining. This transaction will be made out to themselves and will pay a high fee to miners. In the case when a user submits a request to the mixing pool, they must provide collateral at the beginning of this exchange. If at any point any user fails to cooperate, by refusing to sign for example, the collateral transaction will be broadcast automatically. This will make it expensive to carry out a sustained attack on the privacy network.
 
-3.4 Passive Anonymization of funds and chaining
+**3.4 Passive Anonymization of funds and chaining**
 PrivateSend is limited to 1,000HATCH per session and requires multiple sessions to thoroughly anonymize significant amounts of money. To make the user experience easy and timing attacks very difficult, PrivateSend runs in a passive mode. At set intervals, a user’s client will request to join with other clients via a masternode. Upon entry into the masternode, a queue object is propagated throughout the network detailing the denominations the user is looking to anonymize, but no information that can be used to identify the user.
 
 Each PrivateSend session can be thought of as an independent event increasing the anonymity of user’s funds. However each session is limited to three clients, so an observer has a one in three chance of being able to follow a transaction. To increase the quality of anonymity provided, a chaining approach is employed, which funds are sent through multiple masternodes, one after another.
@@ -188,7 +188,7 @@ Depth Of The Chain	Possible Users (n)r
 8	6561
 Table 2. How many users could possibly be involved in N mixing sessions.
 
-3.5 Security Considerations
+**3.5 Security Considerations**
 As transactions are merged, masternodes can possibly “snoop” on users funds as they pass through. This is not considered a serious limitation due to the requirement for masternode’s to hold 1,000HATCH and the fact that users utilize random masternodes that they select to host their joins. The probability of following a transaction throughout a chaining event can be calculated as follows:
 
 Attacker Controlled Masternodes / Total Masternodes	Depth Of The Chain	Probability of success (n/t)r	HATCH Required
@@ -217,18 +217,18 @@ Considering the limited supply of HATCH (5.9 million at the time of writing, Jun
 
 Extending the system by blinding masternodes to the transactions taking place on their node will also greatly enhance the security of the system.
 
-3.6 Masternode Blinding via Relay System
+**3.6 Masternode Blinding via Relay System**
 In Section 3.4 we describe the probabilities of following a single transaction through multiple sessions of PrivateSend mixing. This can further be addressed by blinding masternodes, so they cannot see which inputs/outputs belong to which users. To do this we propose a simple relay system that users can use to protect their identity.
 
 Instead of a user submitting the inputs and outputs directly into the pool, they will pick a random masternode from the network and request that it relays the inputs/outputs/signatures to the target masternode. This means that the masternode will receive N sets of inputs/outputs and N sets of signatures. Each set belongs to one of the users, but the masternode can’t know which belongs to which.
 
-4 Instant Transactions via InstantSend
+### 4 Instant Transactions via InstantSend
 By utilizing masternode quorums, users are able to send and receive instant irreversible transactions. Once a quorum has been formed, the inputs of the transaction are locked to only be spendable in a specific transaction, a transaction lock takes about four seconds to be set currently on the network. If consensus is reached on a lock by the masternode network, all conflicting transactions or conflicting blocks would be rejected thereafter, unless they matched the exact transaction ID of the lock in place.
 
 This will allow vendors to use mobile devices in place of traditional POS systems for real world commerce and users to quickly settle face-to-face non commercial transactions as with traditional cash. This is done without a central authority. An extensive overview of this feature can be found in the InstantSend white paper [9].
 
-5 Additional Improvements
-5.1 X11 hashing algorithm
+### 5 Additional Improvements
+**5.1 X11 hashing algorithm**
 X11 is a widely used hashing algorithm, which takes a different approach, known as algorithm chaining. X11 consists of all 11 SHA3 contestants [13], each hash is calculated then submitted to the next algorithm in the chain. By utilizing multiple algorithms, the likelihood that an ASIC is created for the currency is minimal until a later part of its life cycle.
 
 In the life cycle of Bitcoin, mining began with hobbyists which used Central Processing Units (CPUs) to mine the currency, then shortly after Graphics Processing Units (GPUs) software was created, which quickly replaced the CPUs. Years after the GPUs cycle, ASICs or Application Specific Integrated Circuits were created, which quickly replaced the GPUs.
@@ -237,15 +237,15 @@ Due to the complexity and die size required to create an ASIC to mine X11, we ex
 
 Another benefit of the chaining hashing approach is high end CPUs give an average return similar to that of GPUs. Also GPUs have been reported to run 30-50% cooler, with less wattage than the Scrypt algorithm used by most current cryptocurrencies.
 
-5.2 Mining Supply
+**5.2 Mining Supply**
 A different approach to restricting the inflation of mining is taken in Hatch, using a 7% reduction of the supply per year. This is done as opposed to halving implemented by other currencies. In addition supply each block is directly tied to the amount of miners on the network; more miners result in lower mining rewards.
 
 Production of Hatch is scheduled to carry on throughout this century and onto the next, slowly grinding down until finally near the year 2150, production will cease.
 
-6 Conclusion
+### 6 Conclusion
 This paper introduces various concepts to improve the design of bitcoin resulting in improved privacy and fungibility for the average user, less price volatility and quicker message propagation throughout the network. This is all accomplished by utilizing an incentivized two-tier model, rather than the existing single-tier model in other cryptocurrencies such as Bitcoin. By utilizing this alternative network design it becomes possible to add many types of services such as decentralized mixing of coins, instant transactions and decentralized oracles using masternode quorums.
 
-References
+**References**
 1. A peer-to-peer electronic cash system (2008)
 1. http://eprints.qut.edu.au/69169/1/Boyen_accepted_draft.pdf
 1. https://www.cryptocoinsnews.com/3-solutions-instant-bitcoin-confirmations/
