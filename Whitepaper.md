@@ -161,6 +161,7 @@ Breaking apart the transaction:
 
 * 0.05 + 0.0499 + 0.0001(fee) = 0.10BTC.
 * 0.0499 + 0.05940182 + 0.0001(fee) = 0.10940182BTC.
+
 This gets exponentially more difficult as more users are added to the mixer. However, these sessions can be retroactively de-anonymized at any point in the future.
 
 **3.2 Through Linking and Forward Linking**
@@ -195,10 +196,12 @@ PrivateSend is limited to 1,000HATCH per session and requires multiple sessions 
 
 Each PrivateSend session can be thought of as an independent event increasing the anonymity of user’s funds. However each session is limited to three clients, so an observer has a one in three chance of being able to follow a transaction. To increase the quality of anonymity provided, a chaining approach is employed, which funds are sent through multiple masternodes, one after another.
 
-Depth Of The Chain	Possible Users (n)r
-2	9
-4	81
-8	6561
+| Depth Of The Chain | 	Possible Users (n)r |
+| ------------------ | -------------------- |
+| 2 | 	9 |
+| 4 | 	81 |
+| 8 | 	6561 |
+
 Table 2. How many users could possibly be involved in N mixing sessions.
 
 **3.5 Security Considerations**
