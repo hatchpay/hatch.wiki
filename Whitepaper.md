@@ -39,7 +39,7 @@ r is the current block reward (presently averaging about 3.3 HATCH)
 b is blocks in an average day. For the Hatch network this usually is 576.
 a is the average masternode payment (45% of the average block reward)
 
-The cost associated with running a masternode creates a hard and soft limit of active nodes on the network. Currently with 8.2 million HATCH in circulation, only 8,200 nodes could possibly be running on the network. The soft limit is imposed by the price it costs to acquire a node and the limited liquidity on exchanges due to usage of Hatch as a currency and not merely an investment.
+The cost associated with running a masternode creates a hard and soft limit of active nodes on the network. Currently with 5.9 million HATCH in circulation, only 20 nodes could possibly be running on the network. The soft limit is imposed by the price it costs to acquire a node and the limited liquidity on exchanges due to usage of Hatch as a currency and not merely an investment.
 
 **2.2 Deterministic Ordering**
 
@@ -67,7 +67,7 @@ The example code can be extended further to provide rankings of masternodes also
 
 **2.3 Trustless Quorums**
 
-Currently the Hatch network has ~4,800 active masternodes [8]. By requiring 1,000HATCH collateral to become an active masternode, we create a system in which no one can control the entire network of masternodes. For example, if someone wanted to control 50% of the masternode network, they would have to buy 4,800,000 HATCH from the open market. This would raise the price substantially and it would become impossible to acquire the needed HATCH.
+Currently the Hatch network has ~20 active masternodes [8]. By requiring 1,000HATCH collateral to become an active masternode, we create a system in which no one can control the entire network of masternodes. For example, if someone wanted to control 50% of the masternode network, they would have to buy 20,000 HATCH from the open market. This would raise the price substantially and it would become impossible to acquire the needed HATCH.
 
 With the addition of the masternode network and the collateral requirements, we can use this secondary network to do highly sensitive tasks in a trustless way, where no single entity can control the outcome. By selecting N pseudo random masternodes from the total pool to perform the same task, these nodes can act as an oracle, without having the whole network do the task.
 
